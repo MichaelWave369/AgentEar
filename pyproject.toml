@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-ear"
+version = "0.1.0"
+description = "Local-first auditory pipeline for agent systems"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy>=1.24,<3", "PyYAML>=6,<7", "sounddevice>=0.5,<1", "av>=12,<17", "silero-vad>=5.1,<7", "faster-whisper>=1.1,<2", "websockets>=15,<18", "psutil>=5.9,<8"]
+
+[tool.setuptools.packages.find]
+include = ["ear*"]
+
+[project.scripts]
+agent-ear = "ear.cli:main"

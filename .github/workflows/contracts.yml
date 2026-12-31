@@ -1,0 +1,19 @@
+name: Contract tests (not G1)
+on:
+  pull_request:
+  push:
+    branches: [m1-forge-candidate]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'numpy>=1.24,<3' 'PyYAML>=6,<7' 'websockets>=15,<18' 'av>=12,<17'
+      - run: python -m compileall -q ear tests scripts
+      - run: python -m unittest discover -v

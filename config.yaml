@@ -1,0 +1,40 @@
+capture:
+  kind: mic
+  device: null
+  path: null
+  sample_rate: null
+  channels: 1
+  chunk_ms: 32
+  raw_queue: 64
+  queue_size: 128
+  realtime_file: true
+vad:
+  threshold: 0.5
+  speech_pad_ms: 300
+  min_silence_ms: 500
+  min_utterance_ms: 250
+  max_utterance_ms: 20000
+  reset_silence_ms: 30000
+stt:
+  model_size: base
+  language: null
+  device: cpu
+  compute_type: int8
+  cpu_threads: 4
+  beam_size: 1
+  local_files_only: false
+sink:
+  kind: stdout
+  uri: ws://127.0.0.1:8765
+  allow_remote: false
+  token_env: AGENT_EAR_TOKEN
+  connect_timeout: 2.0
+  close_timeout: 1.0
+  backoff_initial: 0.25
+  backoff_max: 5.0
+operations:
+  utterance_queue: 8
+  shutdown_timeout: 15.0
+  transcript_debug: false
+  latency_bin_ms: 10
+  latency_max_ms: 60000

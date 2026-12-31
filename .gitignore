@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.env
+private/
+models/
+*.wav
+*.mp3
+*.flac
+*.jsonl
+local-config.yaml
