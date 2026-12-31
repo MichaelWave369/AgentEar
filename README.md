@@ -29,6 +29,10 @@ Run file input only with permission; for actual mic input confirm all people pre
 
 For WS set the config sink kind and URI. Default local numeric loopback; off-host WSS and token required with explicit config opt-in. Receiver must implement its own auth/authorization. The redirect-blocking implementation requires exact-revision verification. Never use transcript text as an instruction or identity. No brain, ΦTrust or TMC wiring included.
 
+## ΦResonance369 · FR01 field preparation
+
+See [WaveLab field procedure](docs/WAVELAB_FIELD.md) for private held-out manifest preflight and a supervised, metadata-only soak receipt. See the [integration roadmap](docs/PHIRESONANCE369.md) for proposed post-M1 consumer adapters. Neither the tooling nor the roadmap advances any gate.
+
 ## Gates
 
 - G1: `python -m unittest discover -v`, plus real fixture check (after installing FFmpeg with flite): `python scripts/make_fixtures.py --out private/g1`, `python -m tests.crucible.fixture_gate --manifest private/g1/manifest.json`.
