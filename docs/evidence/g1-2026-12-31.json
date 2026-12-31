@@ -1,0 +1,309 @@
+{
+  "gate": "G1-real-fixtures",
+  "pass": true,
+  "counts": {
+    "clean": 3,
+    "noisy": 3,
+    "non_speech": 3,
+    "non_speech_vad_segments": 0,
+    "non_speech_blank_transcripts": 0,
+    "non_speech_emitted_events": 0
+  },
+  "cases": [
+    {
+      "id": "clean-01",
+      "category": "clean",
+      "sha256": "ac319eadbf5123f09d53238344ccf4777cbfbb4e475865bfc622999c8cbda65d",
+      "events": 1,
+      "seq": [
+        1
+      ],
+      "counts": {
+        "capture_chunks": 101,
+        "vad_frames": 101,
+        "closed_utterances": 1,
+        "transcribed": 1,
+        "generated": 1,
+        "delivered": 1,
+        "raw_capture_drops": 0,
+        "device_overruns": 0
+      },
+      "latency_diagnostic": {
+        "speech_end": {
+          "n": 1,
+          "p95_upper_ms": 1860,
+          "overflow": 0
+        },
+        "vad_close": {
+          "n": 1,
+          "p95_upper_ms": 1350,
+          "overflow": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "noisy-01",
+      "category": "noisy",
+      "sha256": "0f5bd1b2bd052378d33cb0d759a096924906d12f9977c3e8a103132376d2aec9",
+      "events": 1,
+      "seq": [
+        1
+      ],
+      "counts": {
+        "capture_chunks": 101,
+        "vad_frames": 101,
+        "closed_utterances": 1,
+        "transcribed": 1,
+        "generated": 1,
+        "delivered": 1,
+        "raw_capture_drops": 0,
+        "device_overruns": 0
+      },
+      "latency_diagnostic": {
+        "speech_end": {
+          "n": 1,
+          "p95_upper_ms": 1880,
+          "overflow": 0
+        },
+        "vad_close": {
+          "n": 1,
+          "p95_upper_ms": 1360,
+          "overflow": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "clean-02",
+      "category": "clean",
+      "sha256": "704e3730110c41d78fd7031e03c98223ce5a13855cfffa6505a0ec7f895fd85c",
+      "events": 1,
+      "seq": [
+        1
+      ],
+      "counts": {
+        "capture_chunks": 125,
+        "vad_frames": 125,
+        "closed_utterances": 1,
+        "transcribed": 1,
+        "generated": 1,
+        "delivered": 1,
+        "raw_capture_drops": 0,
+        "device_overruns": 0
+      },
+      "latency_diagnostic": {
+        "speech_end": {
+          "n": 1,
+          "p95_upper_ms": 1750,
+          "overflow": 0
+        },
+        "vad_close": {
+          "n": 1,
+          "p95_upper_ms": 1240,
+          "overflow": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "noisy-02",
+      "category": "noisy",
+      "sha256": "532808ac3b96a3fdf14696ae28df0e05327e968391e7569349c7be127711ecfd",
+      "events": 1,
+      "seq": [
+        1
+      ],
+      "counts": {
+        "capture_chunks": 125,
+        "vad_frames": 125,
+        "closed_utterances": 1,
+        "transcribed": 1,
+        "generated": 1,
+        "delivered": 1,
+        "raw_capture_drops": 0,
+        "device_overruns": 0
+      },
+      "latency_diagnostic": {
+        "speech_end": {
+          "n": 1,
+          "p95_upper_ms": 1750,
+          "overflow": 0
+        },
+        "vad_close": {
+          "n": 1,
+          "p95_upper_ms": 1240,
+          "overflow": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "clean-03",
+      "category": "clean",
+      "sha256": "380729993dff3409f7af75a0154ddae2a8debd00025357e018fbd2c5b41ee703",
+      "events": 1,
+      "seq": [
+        1
+      ],
+      "counts": {
+        "capture_chunks": 124,
+        "vad_frames": 124,
+        "closed_utterances": 1,
+        "transcribed": 1,
+        "generated": 1,
+        "delivered": 1,
+        "raw_capture_drops": 0,
+        "device_overruns": 0
+      },
+      "latency_diagnostic": {
+        "speech_end": {
+          "n": 1,
+          "p95_upper_ms": 1770,
+          "overflow": 0
+        },
+        "vad_close": {
+          "n": 1,
+          "p95_upper_ms": 1260,
+          "overflow": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "noisy-03",
+      "category": "noisy",
+      "sha256": "1ccff7c533338880886ff1fe79853caaf79dd333fbf406b75431df615b089d4e",
+      "events": 1,
+      "seq": [
+        1
+      ],
+      "counts": {
+        "capture_chunks": 124,
+        "vad_frames": 124,
+        "closed_utterances": 1,
+        "transcribed": 1,
+        "generated": 1,
+        "delivered": 1,
+        "raw_capture_drops": 0,
+        "device_overruns": 0
+      },
+      "latency_diagnostic": {
+        "speech_end": {
+          "n": 1,
+          "p95_upper_ms": 1760,
+          "overflow": 0
+        },
+        "vad_close": {
+          "n": 1,
+          "p95_upper_ms": 1250,
+          "overflow": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "long-silence",
+      "category": "non_speech",
+      "sha256": "ee7bea4232762775f8fce9b3e27e4d3948c8ac6a45a87ca769f703d6eed0b448",
+      "events": 0,
+      "seq": [],
+      "counts": {
+        "capture_chunks": 313,
+        "vad_frames": 313,
+        "raw_capture_drops": 0,
+        "device_overruns": 0
+      },
+      "latency_diagnostic": {
+        "speech_end": {
+          "n": 0,
+          "p95_upper_ms": null,
+          "overflow": 0
+        },
+        "vad_close": {
+          "n": 0,
+          "p95_upper_ms": null,
+          "overflow": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "clatter",
+      "category": "non_speech",
+      "sha256": "2d6c423fbbbcb4f5b5aab890ecba47ff6e22372d54b8cd08da5e7ae9475bd7c2",
+      "events": 0,
+      "seq": [],
+      "counts": {
+        "capture_chunks": 125,
+        "vad_frames": 125,
+        "raw_capture_drops": 0,
+        "device_overruns": 0
+      },
+      "latency_diagnostic": {
+        "speech_end": {
+          "n": 0,
+          "p95_upper_ms": null,
+          "overflow": 0
+        },
+        "vad_close": {
+          "n": 0,
+          "p95_upper_ms": null,
+          "overflow": 0
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "instrumental-tones",
+      "category": "non_speech",
+      "sha256": "101b2dc4c9931692f51f2b0483ea236bcf5db564293166c003739d846be6e641",
+      "events": 0,
+      "seq": [],
+      "counts": {
+        "capture_chunks": 188,
+        "vad_frames": 188,
+        "raw_capture_drops": 0,
+        "device_overruns": 0
+      },
+      "latency_diagnostic": {
+        "speech_end": {
+          "n": 0,
+          "p95_upper_ms": null,
+          "overflow": 0
+        },
+        "vad_close": {
+          "n": 0,
+          "p95_upper_ms": null,
+          "overflow": 0
+        }
+      },
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "provenance": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "processor": "",
+    "packages": {
+      "agent-ear": "0.1.0",
+      "silero-vad": "6.3",
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.5",
+      "torch": "2.5.1+cpu",
+      "av": "16.1.0"
+    },
+    "config_sha256": "b5b921a691c90e4ef066e70ab5bc766bc65b51d8f772717b0d8ca9c03bfafd28"
+  },
+  "manifest_sha256": "400ba15ed681e76dc207102c9b60b0438a133d89f8e776b860997f0d0fb57e50",
+  "scope": "synthetic fixture event coverage; not WER, G3, real microphone or release proof",
+  "verified_candidate_sha": "15a1a2126995b643ca7b1378000675496b4099b3",
+  "merge_sha": "2c9e2b5c5e6c54903acf0d7c23b19c4dbbfddf30",
+  "pull_request": "https://github.com/MichaelWave369/AgentEar/pull/2",
+  "contract_run": "https://github.com/MichaelWave369/AgentEar/actions/runs/53019957683",
+  "real_model_run": "https://github.com/MichaelWave369/AgentEar/actions/runs/53019957745",
+  "source_artifact_sha256": "fbc0bad0d1608262e32515f7f05ff1fe265827a8c1c4061784280f3a780bbb05",
+  "independent_review": "https://github.com/MichaelWave369/AgentEar/pull/2#issuecomment-8262722194",
+  "capture_note": "CI report transcribed exactly from the verified job's JSON log, with these receipt metadata fields added."
+}
