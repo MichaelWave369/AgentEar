@@ -1,0 +1,54 @@
+name: M1 G1 real CPU fixtures
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  g1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and PortAudio runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libportaudio2
+          ffmpeg -hide_banner -filters | grep flite
+      - name: Install CPU torch first, then project dependencies
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.5.1' 'torchaudio==2.5.1'
+          python -m pip install -e .
+          python -m pip check
+          python -c "import torch; assert torch.version.cuda is None; print('CPU torch:', torch.__version__)"
+          python -m pip freeze
+      - name: Contract suite (not proof of real recognition)
+        run: |
+          python -m compileall -q ear tests scripts
+          python -m unittest discover -v
+      - name: Generate deterministic synthetic corpus
+        run: python scripts/make_fixtures.py --out private/g1
+      - name: Run real local Silero and faster-whisper fixture gate
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m tests.crucible.fixture_gate --manifest private/g1/manifest.json | tee g1-receipt.json
+      - name: Preserve aggregate receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g1-receipt
+          path: g1-receipt.json
+          if-no-files-found: warn
+          retention-days: 14
