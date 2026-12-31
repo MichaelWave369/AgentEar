@@ -16,11 +16,14 @@ Append-only entry convention: retain failures, decisions, evidence, changed requ
 | EAR-L008 | 2026-12-31 | Dependency installation attempted; pip attempted large GPU-enabled torch dependency downloads, no required packages became importable; two workspace-targeted attempts exited 137. Workspace ran out of temporary resources, then exec-server disconnected and environment marked offline. Cache cleanup was not authorized and not performed. |
 | EAR-L009 | 2026-12-31 | Recovered a draft candidate from the working-session source via GitHub connector, including unverified redirect rejection and configured-sink latency harness. No exact byte comparison against offline tested draft possible. Re-run checks on this commit; do not inherit prior results. |
 
+| EAR-L010 | 2026-12-31 | PR #1 head 931f6c07e8398a96e0490ae8210ff760f8aada62: GitHub contract run 53018680121 passed 20/20 including PyAV resampling and actual loopback WebSocket. Separate merge observed at f185f9123acd876f56be598dd44a1f81111acc15. |
+| EAR-L011 | 2026-12-31 | G1 PASS on PR #2 exact head 15a1a2126995b643ca7b1378000675496b4099b3: contract and real CPU runs 53019957683 / 53019957745 completed successfully. 6/6 synthetic speech fixtures each emitted one nonblank HearEvent, gapless per-run seq=1; 0/3 non-speech fixtures emitted events (zero VAD false segments); zero reported drops or overruns. Full aggregate evidence: [G1 receipt](docs/evidence/g1-2026-12-31.json). Independent Codex review completed on head with no findings. Owner GMED merge confirmed 2c9e2b5c5e6c54903acf0d7c23b19c4dbbfddf30. Diagnostic upper bins across 6 Linux in-memory collector events: speech-end max 1880 ms, VAD-close max 1360 ms. These are not target hardware or configured-sink G3 evidence. No WER, live mic, remote delivery or release proof. |
+
 ## Gate register
 
 - G0: PASS for M1 construction — attributed comparison and owner-directed errata adoption; see docs/G0-review.md.
-- G1: HOLD — prior draft unit evidence exists, exact candidate and real-model fixture results pending.
-- G2: LOCKED — no held-out recordings or WER.
+- G1: PASS — 20/20 contract tests, 9/9 real-model synthetic fixture cases; [receipt](docs/evidence/g1-2026-12-31.json).
+- G2: READY FOR TARGET CRUCIBLE — held-out consented recordings and WER still pending.
 - G3: LOCKED — no WaveLab latency.
 - G4: LOCKED — no live soak.
 - G5: LOCKED — no handoff or release.
@@ -30,4 +33,4 @@ Append-only entry convention: retain failures, decisions, evidence, changed requ
 - Controlling baseline: EAR-M1.0 + approved ERRATA.md.
 - Source artifact: SPEC.md; SHA-256 `36243de2442d0538c9c8f0aea3248981dfc4684e180a643957b654300e967202`.
 - Scope: M1 only; owner Mikey retains release authority.
-- Status: reconstructed M1 draft candidate; not independently proven or released.
+- Status: M1 candidate G1 demonstrated on Linux synthetic fixtures; G2–G5 pending, NOT RELEASED.
