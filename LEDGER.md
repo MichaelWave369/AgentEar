@@ -19,6 +19,8 @@ Append-only entry convention: retain failures, decisions, evidence, changed requ
 | EAR-L010 | 2026-12-31 | PR #1 head 931f6c07e8398a96e0490ae8210ff760f8aada62: GitHub contract run 53018680121 passed 20/20 including PyAV resampling and actual loopback WebSocket. Separate merge observed at f185f9123acd876f56be598dd44a1f81111acc15. |
 | EAR-L011 | 2026-12-31 | G1 PASS on PR #2 exact head 15a1a2126995b643ca7b1378000675496b4099b3: contract and real CPU runs 53019957683 / 53019957745 completed successfully. 6/6 synthetic speech fixtures each emitted one nonblank HearEvent, gapless per-run seq=1; 0/3 non-speech fixtures emitted events (zero VAD false segments); zero reported drops or overruns. Full aggregate evidence: [G1 receipt](docs/evidence/g1-2026-12-31.json). Independent Codex review completed on head with no findings. Owner GMED merge confirmed 2c9e2b5c5e6c54903acf0d7c23b19c4dbbfddf30. Diagnostic upper bins across 6 Linux in-memory collector events: speech-end max 1880 ms, VAD-close max 1360 ms. These are not target hardware or configured-sink G3 evidence. No WER, live mic, remote delivery or release proof. |
 
+| EAR-L012 | 2026-12-31 | FR01 candidate: public ΦResonance369 roadmap and local structural preflight/supervised stdout soak tooling; targeted synthetic unit tests 12/12 in builder workspace. No live audio, model inference, G2–G5 promotion or consumer wiring. A soak receipt remains REVIEW_REQUIRED at best and requires independent device release/output review. Candidate subject to PR checks and review. |
+
 ## Gate register
 
 - G0: PASS for M1 construction — attributed comparison and owner-directed errata adoption; see docs/G0-review.md.
